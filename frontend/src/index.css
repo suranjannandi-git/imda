@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-bg text-ink;
+    margin: 0;
+    font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  a {
+    @apply text-primary-dark;
+  }
+  h1 {
+    @apply mb-1 text-2xl;
+  }
+  h2 {
+    @apply mb-2 text-lg;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid #b45f00;
+    outline-offset: 2px;
+  }
+  label {
+    @apply mb-1 mt-2.5 block font-semibold;
+  }
+  input[type='text'],
+  input[type='password'],
+  input[type='email'],
+  select,
+  textarea {
+    @apply w-full rounded border border-[#6b7385] bg-white p-2 text-ink;
+    font: inherit;
+  }
+  table {
+    @apply w-full border-collapse text-[0.92rem];
+    min-width: 560px;
+  }
+  caption {
+    @apply pb-1.5 text-left font-bold;
+  }
+  th,
+  td {
+    @apply border-b border-line p-2 text-left align-top;
+  }
+  th {
+    @apply bg-th;
+  }
+}
+
+@layer components {
+  .skip {
+    @apply absolute top-0 z-10 bg-white px-3 py-2 text-primary-dark;
+    left: -999px;
+  }
+  .skip:focus {
+    left: 8px;
+    top: 8px;
+  }
+  .card {
+    @apply mb-4 rounded-md border border-line bg-surface p-4;
+  }
+  .hint {
+    @apply mt-0.5 text-[0.88rem] text-muted;
+  }
+  .btn {
+    @apply inline-block cursor-pointer rounded border-2 border-primary bg-primary px-4 py-[9px] font-semibold text-white no-underline;
+    font: inherit;
+    font-weight: 600;
+  }
+  .btn:visited {
+    @apply text-white;
+  }
+  .btn.sec {
+    @apply bg-white text-primary-dark;
+  }
+  .btn[disabled] {
+    @apply cursor-not-allowed border-[#8a91a1] bg-[#e1e4ea] text-def;
+  }
+  .linkbtn {
+    @apply cursor-pointer border-0 bg-transparent p-0 underline;
+    font: inherit;
+    color: inherit;
+  }
+  .sub {
+    @apply mb-4 text-muted;
+  }
+  .row {
+    @apply mt-3 flex flex-wrap gap-2;
+  }
+  dl.kv {
+    @apply grid grid-cols-1 gap-x-3 gap-y-1 min-[761px]:grid-cols-[max-content_1fr];
+  }
+  dl.kv dt {
+    @apply font-semibold;
+  }
+  dl.kv dd {
+    @apply m-0 break-words;
+  }
+  fieldset {
+    @apply mt-3 rounded border border-line px-3 pb-3 pt-1;
+  }
+  legend {
+    @apply px-1 font-bold;
+  }
+  h3 {
+    @apply mb-1 mt-3 text-base font-bold;
+  }
+  .filters {
+    @apply grid gap-4 grid-cols-[repeat(auto-fit,minmax(200px,1fr))];
+  }
+  .page-grid {
+    @apply grid gap-4 min-[761px]:grid-cols-[2fr_1fr];
+  }
+}

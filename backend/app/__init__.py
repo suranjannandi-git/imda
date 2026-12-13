@@ -1,0 +1,1 @@
+"""Vendor onboarding portal backend."""

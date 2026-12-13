@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: backend}
+  template:
+    metadata:
+      labels: {app: backend}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: backend
+          image: vendor-portal-backend:0.0.0
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef: {name: portal-config}
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: portal-secrets, key: database-url}
+            - name: SUPPLIER_LIFECYCLE_CREDENTIAL_REF
+              valueFrom:
+                secretKeyRef: {name: portal-secrets, key: supplier-lifecycle-credential}
+            - name: MDG_CREDENTIAL_REF
+              valueFrom:
+                secretKeyRef: {name: portal-secrets, key: mdg-credential}
+            - name: ITSM_CREDENTIAL_REF
+              valueFrom:
+                secretKeyRef: {name: portal-secrets, key: itsm-credential}
+            - name: OFFICIAL_SOURCES_CREDENTIAL_REF
+              valueFrom:
+                secretKeyRef: {name: portal-secrets, key: official-sources-credential}
+            - name: NOTIFICATION_CREDENTIAL_REF
+              valueFrom:
+                secretKeyRef: {name: portal-secrets, key: notification-credential}
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: {path: /health/ready, port: 8000}
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 512Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector: {app: backend}
+  ports:
+    - port: 8000
+      targetPort: 8000

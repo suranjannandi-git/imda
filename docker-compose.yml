@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    x-preview-port: 8000
+    env_file:
+      - ./backend/dev.env
+    environment:
+      ENVIRONMENT: development
+      DATABASE_URL: sqlite:////data/app.db
+      CORS_ORIGINS: http://localhost:80
+      SEED_ON_START: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      - app-data:/data
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        BACKEND_HOST: backend
+    x-preview-port: 80
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  app-data:

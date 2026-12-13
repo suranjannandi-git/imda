@@ -1,0 +1,25 @@
+# TLS and WAF are provided at the public edge (see infra/README.md); /api is forwarded unchanged.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: portal
+spec:
+  tls:
+    - hosts: [portal.example.invalid]
+      secretName: portal-tls
+  rules:
+    - host: portal.example.invalid
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: {name: backend, port: {number: 8000}}
+          - path: /health
+            pathType: Prefix
+            backend:
+              service: {name: backend, port: {number: 8000}}
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: frontend, port: {number: 80}}
