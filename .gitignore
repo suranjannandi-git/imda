@@ -39,3 +39,4 @@ tests/node_modules
 e2e.db
 _server.*
 _frontend.*
+.bob/

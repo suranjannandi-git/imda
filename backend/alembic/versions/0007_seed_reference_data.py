@@ -16,13 +16,12 @@ depends_on = None
 
 
 def _insert_if_absent(bind, table: str, key_col: str, row: dict) -> None:
+    # VALUES + ON CONFLICT lets PostgreSQL infer each parameter type from its target column
+    # (a bare SELECT $1 is typed text and clashes with varchar). key_col is the primary key.
     cols = ", ".join(row)
     params = ", ".join(f":{c}" for c in row)
     bind.execute(
-        sa.text(
-            f"INSERT INTO {table} ({cols}) SELECT {params} "
-            f"WHERE NOT EXISTS (SELECT 1 FROM {table} WHERE {key_col} = :{key_col})"
-        ),
+        sa.text(f"INSERT INTO {table} ({cols}) VALUES ({params}) ON CONFLICT ({key_col}) DO NOTHING"),
         row,
     )
 
