@@ -246,7 +246,7 @@ class ExceptionReconciliation(Base):
     exception_type: Mapped[str] = mapped_column(String(30), nullable=False)
     failure_class: Mapped[str] = mapped_column(String(20), nullable=False)
     boundary_type: Mapped[str | None] = mapped_column(String(30))
-    resolution_status: Mapped[str] = mapped_column(String(20), nullable=False, default="Open", server_default="Open")
+    resolution_status: Mapped[str] = mapped_column(String(30), nullable=False, default="Open", server_default="Open")
     accountable_queue: Mapped[str] = mapped_column(String(40), nullable=False)
     reconciliation_owner_user_id: Mapped[uuid.UUID | None] = fk("user_accounts.user_id", nullable=True)
     reconciliation_path: Mapped[str] = mapped_column(String(500), nullable=False)
