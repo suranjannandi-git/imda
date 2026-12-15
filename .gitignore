@@ -40,3 +40,4 @@ e2e.db
 _server.*
 _frontend.*
 .bob/
+.vscode/
