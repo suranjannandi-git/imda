@@ -1,0 +1,26 @@
+# Runs the schema migration before a rollout; the overlays pin the image tag.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: backend-migrate
+spec:
+  backoffLimit: 2
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: {app: backend-migrate}
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: migrate
+          image: vendor-portal-backend:0.0.0
+          command: ["alembic", "upgrade", "head"]
+          envFrom:
+            - configMapRef: {name: portal-config}
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: portal-secrets, key: database-url}

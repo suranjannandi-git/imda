@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: vendor-portal-backend
+    newName: registry.example.invalid/vendor-portal/backend
+    newTag: 0.1.0
+  - name: vendor-portal-frontend
+    newName: registry.example.invalid/vendor-portal/frontend
+    newTag: 0.1.0
+replicas:
+  - {name: backend, count: 3}
+  - {name: frontend, count: 3}
+patches:
+  - target: {kind: ConfigMap, name: portal-config}
+    patch: |-
+      - op: replace
+        path: /data/ENVIRONMENT
+        value: production
+      - op: replace
+        path: /data/CORS_ORIGINS
+        value: https://portal.example.invalid
+      # Docs are served only in development, local and test, so ENVIRONMENT above turns them off.
+  - target: {kind: Ingress, name: portal}
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: portal.example.invalid
+      - op: replace
+        path: /spec/tls/0/hosts/0
+        value: portal.example.invalid

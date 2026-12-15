@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: portal-config
+data:
+  ENVIRONMENT: production
+  CORS_ORIGINS: https://portal.example.invalid
+  SESSION_ABSOLUTE_LIFETIME_SECONDS: "28800"
+  SESSION_INACTIVITY_TIMEOUT_SECONDS: "1800"
+  ADAPTER_MODE: http
+  LOG_LEVEL: INFO
+  SUPPLIER_LIFECYCLE_BASE_URL: https://supplier-lifecycle.example.invalid
+  MDG_BASE_URL: https://mdg.example.invalid
+  ITSM_BASE_URL: https://itsm.example.invalid
+  OFFICIAL_SOURCES_BASE_URL: https://official-sources.example.invalid
+  NOTIFICATION_BASE_URL: https://notifications.example.invalid

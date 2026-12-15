@@ -1,0 +1,29 @@
+# Optional override: docker compose -f docker-compose.yml -f docker-compose.postgres.yml up --build
+services:
+  database:
+    image: postgres:16.4
+    environment:
+      POSTGRES_DB: portal
+      POSTGRES_USER: portal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-portal-local-only}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portal -d portal"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      args:
+        INSTALL_SPEC: ".[postgres]"
+    environment:
+      DATABASE_URL: postgresql+psycopg://portal:${POSTGRES_PASSWORD:-portal-local-only}@database:5432/portal
+    depends_on:
+      database:
+        condition: service_healthy
+
+volumes:
+  pg-data:
